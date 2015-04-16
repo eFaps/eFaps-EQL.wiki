@@ -2,18 +2,18 @@
 
 #Query Language
 
->COMMAND := **[PRINT](#print-command)** | **[INSERT](#Insert-command)** | **[UPDATE](#Update-command)** | **[DELETE](#Delete-command)** | **[EXECUTE](#Execute-command)**
+>COMMAND := **[PRINT](#print-command)** | **[INSERT](#insert-command)** | **[UPDATE](#update-command)** | **[DELETE](#delete-command)** | **[EXECUTE](#execute-command)**
 
 ## Print Command
 
 ## Insert Command
 
 
-### Definition
+#### Definition
 
 >INSERT := 'insert' 'type' **TYPE** 'set' **UPDATE_ATTRIBUTE**
 
-### Example
+#### Example
 
 Insert a new Invoice and set the Name and Crosstotal:
 
@@ -21,7 +21,7 @@ Insert a new Invoice and set the Name and Crosstotal:
 
 
 ## Update Command
-### Definition
+#### Definition
 
 >UPDATE := 'update' **OBJECT** 'set' **UPDATE_ATTRIBUTE**
 
@@ -29,6 +29,9 @@ Insert a new Invoice and set the Name and Crosstotal:
 Update the Object with OID 124.879 and set the Attribute Code to 22.
 
 >*update* 124.879 *set* Code=22
+
+Update the Object with OID 124.879 and set values for the Attributes Code, Name and Level.
+>*update* 124.879 *set* Code=\"asdsd\", Name=\"asdaddds\",Level=\"welt\"
 
 ## Delete Command
 
