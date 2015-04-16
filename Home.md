@@ -22,11 +22,7 @@ For the select statements of attributes only the attribute name must be defined.
 >.attribute[`Rate`].value  
 >.attribute[`Rate`].label  
 >TYPE := TYPE_NAME | TYPE_UUID  
->  SELECT_STATEMENT := SELECT_LINKFROM  
->    | SELECT_LINKTO  
->    | SELECT_STATUS  
->    | SELECT_TYPE   
->    | SELECT_CLASS  
+>  SELECT_STATEMENT := SELECT_LINKFROM | SELECT_LINKTO | SELECT_STATUS | SELECT_TYPE | SELECT_CLASS  
 
 
 
@@ -54,7 +50,7 @@ SELECT_STATUS := '.status' [ '.id' | '.oid' | '.key' | '.label' | '.description'
  * {{{'.description}}} returns the description of the status
  * {{{SELECT_TYPE}}} is used to select the type of the status
 
-=== Type ===
+###Type
 {{{
 SELECT_TYPE := '.type' [ '.id' | '.oid' | '.uuid' | '.label' | '.description' ]
 }}}
@@ -65,7 +61,7 @@ SELECT_TYPE := '.type' [ '.id' | '.oid' | '.uuid' | '.label' | '.description' ]
  * {{{'.label'}}} returns the label of the type (translated depending on the context)
  * {{{'.description}}} returns the description of the type
 
-=== Classification ===
+###Classification
 {{{
 SELECT_CLASS := '.class' SELECT_TYPE
               | '.class' '[' CLASS ']' SELECT_STATEMENT
@@ -74,12 +70,12 @@ SELECT_CLASS := '.class' SELECT_TYPE
  * {{{'.class' '[' CLASS ']' SELECT_STATEMENT}}} returns for specific class {{{CLASS}}} the instance information. {{{CLASS}}} is the name of the type representing the class.
  
 
-== Expressions ==
 
-== Phrases ==
+
+###Phrases
 Phrases are a combination of multiple select statements in a text string. Each select statement is surrounded with {{{$<}}} and {{{>}}}.
 
-=== Example ===
+###Example
 {{{
 $<attribute[LastName]> - $<attribute[FirstName]>
 }}}
@@ -89,11 +85,11 @@ Doe - John
 }}}
 
 ----
-= Using the Select Statements =
+#Using the Select Statements
 
-== User Interface Forms and Tables ==
+##User Interface Forms and Tables
 
-== Within Java and [ESJP ESJP's] ==
+##Within Java and [ESJP ESJP's]
 {{{
 PrintQuery query = new PrintQuery("567.123");
 query.addSelect("attribute[Name]");
@@ -101,7 +97,7 @@ query.execute();
 }}}
 
 ----
-= Query Language =
+#Query Language
 {{{
 COMMAND := CREATE | UPDATE | DELETE | PRINT | SEARCH | HELP
 }}}
@@ -127,50 +123,50 @@ CREATE := create TYPE SET_ATTRIBUTE
 create TYPE attribute("Name", "New Name") attribute("Description", "hallo")
 }}}
 
-=== Update Command ===
-==== Definition ====
+## Update Command ===
+### Definition ====
 {{{
 UPDATE := OBJECT SET_ATTRIBUTE
 }}}
-==== Example ====
+#### Example ====
 {{{
 update 567.123 attribute("Name", "New Name") attribute("Description", "hallo")
 update TYPE 123 attribute("Name", "New Name") attribute("Description", "hallo")
 update UUID 123 attribute("Name", "New Name") attribute("Description", "hallo")
 }}}
 
-=== Delete Command ===
-==== Definition ====
+###Delete Command ===
+####Definition ====
 {{{
 DELETE := delete OBJECT;
 }}}
 
-=== Print Command ===
-====Definition ====
+###Print Command ===
+####Definition ====
 {{{
 PRINT := print OBJECT [SELECT ...]
 }}}
-==== Example ====
+###Example ====
 {{{
 print 567.123 select("attribute[Name]", "class[Classification].attribute[Count]") attribute("Name") expression() phrase()
 print TYPE 123 select("attribute[Name]", "class[Classification].attribute[Count]") attribute("Name") expression() phrase()
 print UUID 123 select("attribute[Name]", "class[Classification].attribute[Count]") attribute("Name") expression() phrase()
 }}}
 
-== Search Statement for Multiple Objects ==
-==== Definition ====
+## Search Statement for Multiple Objects ==
+### Definition ====
 {{{
 SEARCH := search [SELECT ...] WHERE
 WHERE := where CRITERIA
 
 }}}
-==== Example ====
+#### Example ====
 {{{
 search select() attribute() expression() phrase() where eq("attribute[Name]","One Name")
 search select() attribute() expression() phrase() where eq("attribute[Name]","(1,2,35,6)")
 }}}
 
-== Help Command ==
+#Help Command ==
 {{{
 HELP := help COMMAND;
 }}}
