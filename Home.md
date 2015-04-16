@@ -120,28 +120,6 @@ SELECT := 'attribute' '(' ATTRIBUTE_NAME, ... ')'
           | 'phrase' '(' PHRASE, ... ')'
 }}}
 
-=== Create Command ===
-==== Definition ====
-{{{
-CREATE := create TYPE SET_ATTRIBUTE
-}}}
-==== Example ====
-{{{
-create TYPE attribute("Name", "New Name") attribute("Description", "hallo")
-}}}
-
-## Update Command ===
-### Definition ====
-{{{
-UPDATE := OBJECT SET_ATTRIBUTE
-}}}
-#### Example ====
-{{{
-update 567.123 attribute("Name", "New Name") attribute("Description", "hallo")
-update TYPE 123 attribute("Name", "New Name") attribute("Description", "hallo")
-update UUID 123 attribute("Name", "New Name") attribute("Description", "hallo")
-}}}
-
 ###Delete Command ===
 ####Definition ====
 {{{
