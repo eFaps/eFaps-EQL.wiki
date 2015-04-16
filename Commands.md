@@ -40,4 +40,7 @@ Update the Object with OID 124.879 and set values for the Attributes Code, Name 
 ## Parts
 
 ### TYPE
+Name of a type from eFaps like 'Sales_Invoice', 'Admin_User_Person' etc.
+>TYPE := ('A'..'Z') ('a'..'z' | 'A'..'Z' | '_')*
+
 
