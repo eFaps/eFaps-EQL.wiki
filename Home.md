@@ -8,40 +8,41 @@ For the select statements of attributes only the attribute name must be defined.
 
 ##Pure Selects
 >.oid  
-  .id  
-  .file.label  
-  .file.length  
-  .attribute[]  
-  .attributeset[]  
-  .attribute[].value  
-  .attribute[ValueUOM].value   
-  .attribute[ValueUOM].uom   
-  .attribute[ValueUOM].base  
-  .attribute[ValueUOM].label  
-  .attribute[Betrag].format[0.00]  
-  .attribute[Rate].value  
-  .attribute[Rate].label  
-  TYPE := TYPE_NAME | TYPE_UUID  
-  SELECT_STATEMENT := SELECT_LINKFROM  
-    | SELECT_LINKTO  
-    | SELECT_STATUS  
-    | SELECT_TYPE   
-    | SELECT_CLASS  
+>.id  
+>.file.label  
+>.file.length  
+>.attribute[`AttributeName`]  
+>.attributeset[`AttributeSetName`]  
+>.attribute[`AttributeName`].value  
+>.attribute[`ValueUOM`].value   
+>.attribute[`ValueUOM`].uom   
+>.attribute[`ValueUOM`].base  
+>.attribute[`ValueUOM`].label  
+>.attribute[`Betrag`].format[0.00]  
+>.attribute[`Rate`].value  
+>.attribute[`Rate`].label  
+>TYPE := TYPE_NAME | TYPE_UUID  
+>  SELECT_STATEMENT := SELECT_LINKFROM  
+>    | SELECT_LINKTO  
+>    | SELECT_STATUS  
+>    | SELECT_TYPE   
+>    | SELECT_CLASS  
 
 
 
 ### Links
 With the link statements a select of information from related object could be fetched.
-{{{
-SELECT_LINKFROM := 'linkfrom' '[' TYPE '#' ATTRIBUTE_NAME ']'
-}}}
-{{{TYPE}}} defines the target type where to search, {{{ATTRIBUTE_NAME}}} defines the name where the id of current object is defined.
-{{{
-SELECT_LINKTO   := 'linkto'   '[' ATTRIBUTE_NAME ']'
-}}}
-With {{{ATTRIBUTE_NAME}}} the name of the attribute is defined where the id of the target object is defined.
 
-=== Status ===
+> **SELECT_LINKFROM** := 'linkfrom' '[' **TYPE** '#' **ATTRIBUTE_NAME** ']'  
+
+- TYPE defines the target type where to search,
+- ATTRIBUTE_NAME defines the name where the id of current object is defined.
+
+> **SELECT_LINKTO**   := 'linkto'   '[' **ATTRIBUTE_NAME** ']'
+
+- With **ATTRIBUTE_NAME** the name of the attribute is defined where the id of the target object is defined.
+
+###Status
 {{{
 SELECT_STATUS := '.status' [ '.id' | '.oid' | '.key' | '.label' | '.description' | SELECT_TYPE ]
 }}}
