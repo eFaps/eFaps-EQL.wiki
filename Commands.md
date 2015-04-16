@@ -11,7 +11,7 @@
 
 #### Definition
 
->INSERT := 'insert' 'type' **TYPE** 'set' **UPDATE_ATTRIBUTE**
+>INSERT := 'insert' 'type' **[TYPE](#type)** 'set' **UPDATE_ATTRIBUTE**
 
 #### Example
 
@@ -36,3 +36,8 @@ Update the Object with OID 124.879 and set values for the Attributes Code, Name 
 ## Delete Command
 
 ## Execute Command
+
+## Parts
+
+### TYPE
+
