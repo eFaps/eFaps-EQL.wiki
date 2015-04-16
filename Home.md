@@ -1,5 +1,12 @@
 #EQL - eFaps Query Language
 
+The eFaps Query Language is designed to enable a user to query and manipulate data managed by the eFaps Framework respecting its Triggers, Access etc. It is mainly used by the Command Line Interface [eFaps-CLI](https://github.com/eFaps/eFaps-CLI), the Console Application [eFapsApp-Console](https://github.com/eFaps/eFapsApp-Console) and the Jasper Integration for eFaps including the JaspserSoftStudio plugin.
+
+##Commands and Selects
+
+EQL is seperated in two main parts Commands and Selects. Up to date only the Command part are parsed by eFaps-EQL, the pure Selects are evaluated by the main framework
+
+
 ##Select Statements
 Four different kind of statements exists to define a select.
 
@@ -22,7 +29,11 @@ For the select statements of attributes only the attribute name must be defined.
 >.attribute[`Rate`].value  
 >.attribute[`Rate`].label  
 >TYPE := TYPE_NAME | TYPE_UUID  
->  SELECT_STATEMENT := SELECT_LINKFROM | SELECT_LINKTO | SELECT_STATUS | SELECT_TYPE | SELECT_CLASS  
+>  SELECT_STATEMENT := SELECT_LINKFROM   
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;| SELECT_LINKTO   
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;| SELECT_STATUS   
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;| SELECT_TYPE   
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;| SELECT_CLASS   
 
 
 
