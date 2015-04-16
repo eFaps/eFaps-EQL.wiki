@@ -6,9 +6,6 @@ The eFaps Query Language is designed to enable a user to query and manipulate da
 
 EQL is seperated in two main parts Commands and Selects. Up to date only the Command part are parsed by eFaps-EQL, the pure Selects are evaluated by the main framework
 
-For further information:
-- [Commands](./Commands)
-
 
 ##Select Statements
 Four different kind of statements exists to define a select.
@@ -110,11 +107,7 @@ query.addSelect("attribute[Name]");
 query.execute();
 }}}
 
-----
-#Query Language
-{{{
-COMMAND := CREATE | UPDATE | DELETE | PRINT | SEARCH | HELP
-}}}
+
 
 == Statements Related to One Object ==
 {{{
