@@ -1,41 +1,36 @@
-#summary EQL - eFaps Query Language
+#EQL - eFaps Query Language
 
-<wiki:toc max_depth="3"/>
-----
-
-= Select Statements =
+##Select Statements
 Four different kind of statements exists to define a select.
 
-== Attributes ==
+##Attributes
 For the select statements of attributes only the attribute name must be defined. This works only directly on objects.
 
-== Pure Selects ==
-{{{
-  .attribute[]
-  .oid
-  .id
-  .file.label
-  .file.length
-  .attributeset[]
-  .attribute[].value
-  .attribute[ValueUOM].value 
-  .attribute[ValueUOM].uom 
-  .attribute[ValueUOM].base
-  .attribute[ValueUOM].label
-  .attribute[Betrag].format[0.00]
-  .attribute[Rate].value
-  .attribute[Rate].label
-  .expression[]
-  TYPE := TYPE_NAME | TYPE_UUID
-  SELECT_STATEMENT := SELECT_LINKFROM
-                      | SELECT_LINKTO
-                      | SELECT_STATUS
-                      | SELECT_TYPE 
-                      | SELECT_CLASS
+##Pure Selects
+>.oid  
+  .id  
+  .file.label  
+  .file.length  
+  .attribute[]  
+  .attributeset[]  
+  .attribute[].value  
+  .attribute[ValueUOM].value   
+  .attribute[ValueUOM].uom   
+  .attribute[ValueUOM].base  
+  .attribute[ValueUOM].label  
+  .attribute[Betrag].format[0.00]  
+  .attribute[Rate].value  
+  .attribute[Rate].label  
+  TYPE := TYPE_NAME | TYPE_UUID  
+  SELECT_STATEMENT := SELECT_LINKFROM  
+    | SELECT_LINKTO  
+    | SELECT_STATUS  
+    | SELECT_TYPE   
+    | SELECT_CLASS  
 
-}}}
 
-=== Links ===
+
+### Links
 With the link statements a select of information from related object could be fetched.
 {{{
 SELECT_LINKFROM := 'linkfrom' '[' TYPE '#' ATTRIBUTE_NAME ']'
