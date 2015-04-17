@@ -8,6 +8,11 @@ EQL is seperated in two main parts Commands and Selects. Up to date only the Com
 
 [COMMAND](./Commands)
 
+##Grammer and domain specific languages.
+
+EQL uses the [Eclipse XText](https://eclipse.org/Xtext/) Framework to generate the eFaps Query Language. The grammer file is [EQL.xtext](https://github.com/eFaps/eFaps-EQL/blob/master/src/main/resources/org/efaps/eql/EQL.xtext)
+
+
 
 ##Select Statements
 Four different kind of statements exists to define a select.
@@ -122,38 +127,9 @@ SELECT := 'attribute' '(' ATTRIBUTE_NAME, ... ')'
           | 'phrase' '(' PHRASE, ... ')'
 }}}
 
-###Delete Command ===
-####Definition ====
-{{{
-DELETE := delete OBJECT;
-}}}
 
-###Print Command ===
-####Definition ====
-{{{
-PRINT := print OBJECT [SELECT ...]
-}}}
-###Example ====
-{{{
-print 567.123 select("attribute[Name]", "class[Classification].attribute[Count]") attribute("Name") expression() phrase()
-print TYPE 123 select("attribute[Name]", "class[Classification].attribute[Count]") attribute("Name") expression() phrase()
-print UUID 123 select("attribute[Name]", "class[Classification].attribute[Count]") attribute("Name") expression() phrase()
-}}}
 
-## Search Statement for Multiple Objects ==
-### Definition ====
-{{{
-SEARCH := search [SELECT ...] WHERE
-WHERE := where CRITERIA
 
-}}}
-#### Example ====
-{{{
-search select() attribute() expression() phrase() where eq("attribute[Name]","One Name")
-search select() attribute() expression() phrase() where eq("attribute[Name]","(1,2,35,6)")
-}}}
 
-#Help Command ==
-{{{
-HELP := help COMMAND;
-}}}
+
+
